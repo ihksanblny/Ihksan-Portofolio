@@ -11,6 +11,9 @@ const VisitorCounter = () => {
         // Menggunakan API counter gratis (counterapi.dev)
         // Namespace: ihksanblny-portfolio, Key: visits
         const response = await fetch('https://api.counterapi.dev/v1/ihksanblny-portfolio/visits/up');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
         const data = await response.json();
         setCount(data.count);
       } catch (error) {
@@ -25,7 +28,7 @@ const VisitorCounter = () => {
   }, []);
 
   if (loading) return <div className="text-xs text-text-muted mt-4 animate-pulse">Loading stats...</div>;
-  if (count === null) return null;
+  if (!count) return null;
 
   return (
     <div className="flex items-center justify-center gap-2 mt-4 text-text-muted text-xs tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity duration-300">
