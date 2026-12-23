@@ -1,48 +1,87 @@
-/* Hapus import Poppins karena kita sudah pakai link di index.html untuk performa lebih baik */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --space: #07090F;
+  --surface: rgba(15, 19, 28, 0.84);
+  --surface-solid: #101520;
+  --cream: #F5F4EE;
+  --gold: #E6B94C;
+  --cyan: #5EEAD4;
+  --muted: #9AA3B2;
+  --line: rgba(245, 244, 238, 0.13);
+  --track-off: rgba(245, 244, 238, 0.18);
+  --u: clamp(0.86px, min(100vw / 1440, 100vh / 800), 1.35px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --u: clamp(0.9px, 100vw / 400, 1.3px);
+  }
+}
+
 @layer base {
-  body {
-    @apply bg-dark-bg text-text-light font-sans antialiased selection:bg-primary selection:text-dark-bg overflow-x-hidden;
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--space);
+    color: var(--cream);
+    font-family: 'Figtree', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  html {
-    @apply scroll-smooth overflow-x-hidden;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-serif tracking-wide;
+  *:focus-visible {
+    outline: 2.5px solid var(--gold);
+    outline-offset: 3px;
   }
 }
 
-/* Custom Scrollbar Elegant */
-::-webkit-scrollbar {
-  width: 6px;
+.d {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-stretch: 68%;
+  font-variation-settings: 'wdth' 68, 'wght' 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
+.d-logo {
+  font-stretch: 72%;
+  font-variation-settings: 'wdth' 72, 'wght' 900;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 3px;
+.l {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-stretch: 92%;
+  font-variation-settings: 'wdth' 92, 'wght' 800;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
-  /* Gold on hover */
+.hud-glass {
+  background-color: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
 }
 
-/* Utilitas tambahan untuk efek kaca yang halus */
-.glass-panel {
-  @apply bg-dark-surface/30 backdrop-blur-md border border-white/5;
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
